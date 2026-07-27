@@ -7,17 +7,21 @@ class LSTMAttentionModel(nn.Module):
     # Initialize layers and parameters
     # input_size: Number of expected features in the input
     # hidden_size: Number of features in the hidden state
-    def __init__(self, input_size, hidden_size):
+    # num_layers: Number of LSTM layers
+    def __init__(self, input_size, hidden_size, num_layers):
         super().__init__()
+
+        self.hidden_size = hidden_size
+        self.num_layers = num_layers
 
         self.lstm = nn.LSTM(
             input_size=input_size,       # input_size: Number of features at each timestep (PM2.5, DEWP, PM2.5 previous day, PM2.5 daily mean)
             hidden_size=hidden_size,     # hidden_size: Size of the LSTM hidden representation (Size of internal memory of the LSTM)
+            num_layers=num_layers,       # num_layers: Number of LSTM layers
             batch_first=True             # batch_first: If True, then the input and output tensors are provided as (batch, seq, feature)
         )
 
         self.attention = nn.Linear(hidden_size, 1)      # Linear layer to convert each timestep's hidden representation to attention score
-
         self.output_layer = nn.Linear(hidden_size, 1)  # Linear layer to convert the final hidden representation to the output
 
         # Define the forward pass of the model
