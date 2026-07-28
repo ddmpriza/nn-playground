@@ -56,7 +56,7 @@ Total Reward = Environment Reward + Custom Reward
 ## Installation
 
 ```bash
-git clone https://github.com/<username>/ppo-mspacman-reward-shaping.git
+git clone https://github.com/ddmpriza/ppo-mspacman-reward-shaping.git
 
 cd ppo-mspacman-reward-shaping
 
