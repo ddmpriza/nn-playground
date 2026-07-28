@@ -1,15 +1,7 @@
-torch == 2.5
-torchvision == 0.20
-
-numpy == 2.0
-pandas == 2.2
-matplotlib == 3.9
-scikit-learn == 1.6
-
-gymnasium == 1.0
-ale-py == 0.10
-stable-baselines3 == 2.6
-shimmy == 2.0
-
-jupyter == 1.1
-ipykernel == 6.29
+gymnasium[atari]
+ale-py
+stable-baselines3[extra]
+numpy
+matplotlib
+jupyter
+ipykernel

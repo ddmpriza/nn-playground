@@ -1,44 +1,100 @@
-# Reinforcement Learning & Time Series Experiments
+# PPO for Ms. Pac-Man with Custom Reward Shaping
 
-This repository contains two advanced deep learning projects exploring different domains of machine learning.
-A collection of machine learning experiments and exploratory projects. Hands-on experiments focused on learning rather than perfection.
+A Reinforcement Learning project that trains an autonomous agent to play Atari **Ms. Pac-Man** using **Proximal Policy Optimization (PPO)** and a custom reward shaping strategy implemented with Gymnasium wrappers.
 
-## Structure
+---
 
-- **rl-ppo-pacman-custom-reward/**  
-  **Reinforcement Learning** implementation using **PPO** algorithm from Stable-Baselines3 to train an agent playing Ms. Pac-Man. Features a sophisticated **custom reward function** that provides intelligent incentives for:
-  - Ghost avoidance behavior
-  - Exploration encouragement  
-  - Strategic scoring optimization
+## Overview
 
-- **time-series-lstm-attention-pm25/**  
-  **Time Series Forecasting** of Beijing PM2.5 air pollution data using **LSTM networks with custom Attention Mechanism**. Includes:
-  - Feature engineering for temporal patterns
-  - Attention weight visualization for model interpretability
-  - Advanced preprocessing with time-based features
+The goal of this project is to investigate whether additional reward signals can guide a PPO agent toward safer and more effective behavior than relying solely on the environment's sparse rewards.
 
-## Requirements
+Instead of modifying the game itself, a custom Gymnasium wrapper augments the original Atari reward with additional incentives based on Pac-Man's movement relative to nearby ghosts.
 
-Core dependencies for both projects:
-- Python 3.8+
-- TensorFlow 2.15.0
-- Stable-Baselines3 2.0.0
-- Gymnasium 0.29.1
-- Pandas 2.1.4
-- NumPy 1.24.3
-- Matplotlib 3.8.2
-- Scikit-learn 1.3.2
+---
 
-## Technical Highlights
+## Features
 
-### Reinforcement Learning Project
-- Custom reward wrapper for behavior shaping
-- Frame stacking for temporal processing
-- PPO algorithm with CNN feature extraction
-- Integration with Atari Learning Environment
+- PPO implementation using Stable-Baselines3
+- Atari Ms. Pac-Man environment (Gymnasium + ALE)
+- Custom reward shaping
+- Reward wrapper based on RAM state information
+- Training and evaluation notebook
+- Visual gameplay rendering
 
-### Time Series Project
-- Custom self-attention layer implementation
-- Multi-feature temporal analysis
-- Advanced feature engineering (dew point difference, rolling means)
-- Attention weight visualization for model interpretability
+---
+
+## Reward Shaping Strategy
+
+The environment reward is preserved and supplemented with custom rewards.
+
+The current implementation:
+
+- Rewards Pac-Man for increasing the distance from the nearest ghost.
+- Penalizes movement toward the nearest ghost.
+- Applies a small penalty when Pac-Man remains stationary.
+
+The final reward used during training is:
+
+```
+Total Reward = Environment Reward + Custom Reward
+```
+
+---
+
+## Technologies
+
+- Python
+- Gymnasium
+- Atari Learning Environment (ALE)
+- Stable-Baselines3
+- PyTorch
+- NumPy
+- Matplotlib
+
+---
+
+## Installation
+
+```bash
+git clone https://github.com/<username>/ppo-mspacman-reward-shaping.git
+
+cd ppo-mspacman-reward-shaping
+
+pip install -r requirements.txt
+```
+
+---
+
+## Running
+
+Open the notebook:
+
+```
+PPO_MsPacman_Custom_Reward.ipynb
+```
+
+Run all cells sequentially to:
+
+1. Create the environment
+2. Apply the custom reward wrapper
+3. Train the PPO agent
+4. Evaluate the trained model
+5. Visualize gameplay
+
+---
+
+## Future Improvements
+
+Possible future extensions include:
+
+- Modular training scripts (`train.py`, `evaluate.py`)
+- TensorBoard logging
+- Hyperparameter optimization
+- Reward shaping ablation studies
+- Comparison against the baseline PPO agent
+
+---
+
+## Disclaimer
+
+This repository is intended as an educational and experimental reinforcement learning project exploring reward shaping techniques rather than a benchmark implementation.

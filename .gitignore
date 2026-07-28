@@ -1,54 +1,30 @@
 # Python
 __pycache__/
-*.py[cod]
-*$py.class
-
-# Virtual environments
-venv/
-.venv/
-env/
+*.pyc
+*.pyo
 
 # Jupyter
 .ipynb_checkpoints/
 
-# VS Code
-.vscode/
+# Environments
+.venv/
+venv/
+env/
 
-# PyCharm
+# Models and training output
+*.zip
+models/
+logs/
+tensorboard/
+
+# Backup notebooks
+*_backup.ipynb
+*_old.ipynb
+
+# IDE
+.vscode/
 .idea/
 
-# Logs
-logs/
-*.log
-
-# Models
-models/
-checkpoints/
-*.pth
-*.pt
-
-# Trained models
-models/
-checkpoints/
-*.pth
-*.pt
-
-# Temporary experiment outputs
-runs/
-wandb/
-
-# Python packaging
-build/
-dist/
-*.egg-info/
-
-# Environment variables
-.env
-
-# Cache
-.pytest_cache/
-.mypy_cache/
-
-# Coverage
-.coverage
-htmlcov/
+# OS
+.DS_Store
+Thumbs.db
